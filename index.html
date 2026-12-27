@@ -1,0 +1,167 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>SOP Act Payment Deadline Calculator — Singapore | QSPro Free Tool</title>
+<meta name="description" content="Free Singapore SOP Act payment deadline calculator. Enter the date you served your payment claim and get the payment response due date, dispute settlement period, adjudication window and payment due date. No sign-up, nothing leaves your browser.">
+<style>
+  * { box-sizing: border-box; }
+  body { font-family: -apple-system, "Segoe UI", Roboto, Helvetica, Arial, sans-serif; margin: 0; background: #f4f6f8; color: #1c2733; line-height: 1.55; }
+  .wrap { max-width: 720px; margin: 0 auto; padding: 24px 16px 48px; }
+  header { background: #0f2a44; color: #fff; border-radius: 12px; padding: 28px 24px; margin-bottom: 20px; }
+  header h1 { margin: 0 0 8px; font-size: 26px; line-height: 1.25; }
+  header p { margin: 0; opacity: .88; }
+  .badge { display: inline-block; background: #ffb703; color: #1c2733; font-weight: 700; font-size: 12px; letter-spacing: .04em; text-transform: uppercase; border-radius: 999px; padding: 4px 10px; margin-bottom: 12px; }
+  .card { background: #fff; border: 1px solid #dbe2e8; border-radius: 12px; padding: 24px; margin-bottom: 16px; }
+  .card h2 { margin: 0 0 12px; font-size: 19px; }
+  label { display: block; font-weight: 600; margin: 14px 0 6px; }
+  label span { font-weight: 400; color: #5a6b7a; font-size: 14px; }
+  input[type="date"], input[type="number"] { width: 100%; padding: 10px 12px; font-size: 16px; border: 1px solid #b9c4cd; border-radius: 8px; }
+  input[type="number"] { max-width: 180px; }
+  .hint { font-size: 14px; color: #5a6b7a; margin: 6px 0 0; }
+  button { background: #0f2a44; color: #fff; border: 0; border-radius: 8px; padding: 12px 22px; font-size: 16px; font-weight: 700; cursor: pointer; margin-top: 18px; }
+  button:hover { background: #1a4066; }
+  table { width: 100%; border-collapse: collapse; margin-top: 8px; }
+  th, td { text-align: left; padding: 10px 8px; border-bottom: 1px solid #e3e8ec; vertical-align: top; }
+  th { font-size: 13px; text-transform: uppercase; letter-spacing: .04em; color: #5a6b7a; }
+  td.date { font-weight: 700; white-space: nowrap; }
+  .overdue { color: #b3261e; font-weight: 700; }
+  .ok { color: #146c2e; font-weight: 700; }
+  .note { font-size: 14px; color: #5a6b7a; }
+  .cta { background: #e8f3ee; border: 1px solid #bcdcc8; }
+  .cta a { color: #0f2a44; font-weight: 700; }
+  ul { padding-left: 20px; }
+  li { margin-bottom: 6px; }
+  footer { font-size: 13px; color: #5a6b7a; }
+</style>
+</head>
+<body>
+<div class="wrap">
+
+<header>
+  <span class="badge">QSPro &middot; Free tool</span>
+  <h1>SOP Act Payment Deadline Calculator</h1>
+  <p>Singapore Building and Construction Industry Security of Payment Act — work out every deadline from the day you served your payment claim. Free, no sign-up, nothing leaves your browser.</p>
+</header>
+
+<div class="card">
+  <h2>Your claim</h2>
+  <label for="claimDate">Date the payment claim was served</label>
+  <input type="date" id="claimDate">
+  <p class="hint">If your contract does not set a date, a claim is served by the last day of the month.</p>
+
+  <label for="responseDays">Payment response period in your contract <span>(days)</span></label>
+  <input type="number" id="responseDays" min="1" max="21" value="14">
+  <p class="hint">Leave at 14 if your contract is silent — that is the statutory default. A contract may allow up to 21 days, never more.</p>
+
+  <label for="invoiceDate">Tax invoice date <span>(optional — only if you have issued it)</span></label>
+  <input type="date" id="invoiceDate">
+  <p class="hint">Payment is due within 14 days of the tax invoice if the contract is silent, and never later than 35 days after the payment response was due.</p>
+
+  <button id="calcBtn" type="button">Calculate my deadlines</button>
+</div>
+
+<div class="card" id="resultsCard" hidden>
+  <h2>Your deadlines</h2>
+  <table>
+    <thead><tr><th>Step</th><th>Date</th><th>What it means</th></tr></thead>
+    <tbody id="resultsBody"></tbody>
+  </table>
+  <p class="note" id="statusLine"></p>
+</div>
+
+<div class="card">
+  <h2>How the dates work</h2>
+  <ul>
+    <li><strong>Payment response</strong> — the respondent must reply by the date in your contract, or within <strong>14 days</strong> if the contract is silent. A contract may allow up to <strong>21 days</strong>, never more.</li>
+    <li><strong>Dispute settlement period</strong> — 7 days after the payment response was due. If the amount is disputed, or no response arrives, this is the window to settle it.</li>
+    <li><strong>Adjudication application</strong> — if it is not settled, you may apply for adjudication within <strong>7 days</strong> after the dispute settlement period ends. Applications go to the Singapore Mediation Centre.</li>
+    <li><strong>Payment</strong> — due by the date in your contract, or within <strong>14 days</strong> of the tax invoice if the contract is silent, and never later than <strong>35 days</strong> after the payment response was due.</li>
+  </ul>
+  <p class="note">Dates shown are calendar days. Under the Act, “days” exclude public holidays — if a deadline falls on or spans a public holiday, check BCA’s guide and your contract. Your contract always comes first: these are the statutory defaults for when it is silent. This tool is general information, not legal advice.</p>
+  <p class="note">Sources: BCA Security of Payment Act quick guide; Building and Construction Industry Security of Payment Act 2004, ss. 10–12; Constructive Advisory, “Singapore’s Security of Payment Act”; Lexology, “Timelines for SOPA Payment Claims, Responses, and Adjudication”. Deadlines last verified 20 Nov 2026.</p>
+</div>
+
+<div class="card cta">
+  <h2>Stop rebuilding claims by hand</h2>
+  <p>QSPro keeps the claim, the variation register and the BBS in one place, so the monthly payment claim is a filtered view of the register — not a rebuild. <a href="https://qspro.neocities.org/">Try QSPro free for 14 days</a> — full Professional version, no card.</p>
+</div>
+
+<footer>
+  <p>QSPro — Singapore Construction Lifecycle System. Sample data only on this page; your entries stay in your browser and are never uploaded.</p>
+</footer>
+
+</div>
+<script>
+function addDays(d, n) { var r = new Date(d); r.setDate(r.getDate() + n); return r; }
+function fmt(d) {
+  return d.toLocaleDateString("en-SG", { weekday: "long", day: "numeric", month: "long", year: "numeric" });
+}
+function parseDate(v) { var p = v.split("-"); return new Date(+p[0], +p[1] - 1, +p[2]); }
+
+document.getElementById("calcBtn").addEventListener("click", function () {
+  var claimVal = document.getElementById("claimDate").value;
+  if (!claimVal) { alert("Pick the date the payment claim was served."); return; }
+  var respDays = parseInt(document.getElementById("responseDays").value, 10);
+  if (isNaN(respDays) || respDays < 1) respDays = 14;
+  if (respDays > 21) { alert("A contract may allow at most 21 days for the payment response. Using 21."); respDays = 21; }
+
+  var claim = parseDate(claimVal);
+  var respDue = addDays(claim, respDays);
+  var disputeStart = addDays(respDue, 1);
+  var disputeEnd = addDays(respDue, 7);
+  var adjStart = addDays(disputeEnd, 1);
+  var adjEnd = addDays(disputeEnd, 7);
+  var outerPayment = addDays(respDue, 35);
+
+  var rows = [
+    ["Payment claim served", fmt(claim), "Day 0 — the clock starts here."],
+    ["Payment response due", fmt(respDue), respDays + " days after the claim" + (respDays === 14 ? " (statutory default — your contract is silent)" : " (your contract period)") + ". The respondent states what it proposes to pay and why anything is withheld."],
+    ["Dispute settlement period", fmt(disputeStart) + " – " + fmt(disputeEnd), "7 days after the response was due. Use this window to settle any disputed amount — no adjudication application may be made during it."],
+    ["Adjudication application window", fmt(adjStart) + " – " + fmt(adjEnd), "Apply within 7 days after the dispute settlement period ends, through the Singapore Mediation Centre."]
+  ];
+
+  var invVal = document.getElementById("invoiceDate").value;
+  if (invVal) {
+    var inv = parseDate(invVal);
+    var payDue = addDays(inv, 14);
+    rows.push(["Payment due", fmt(payDue), "14 days after the tax invoice (contract silent). Outer limit: never later than " + fmt(outerPayment) + " (35 days after the response was due)."]);
+  } else {
+    rows.push(["Payment due", "14 days after your tax invoice", "Issue the tax invoice for the accepted amount, then payment is due 14 days later if the contract is silent. Outer limit: never later than " + fmt(outerPayment) + " (35 days after the response was due)."]);
+  }
+
+  var body = document.getElementById("resultsBody");
+  body.innerHTML = "";
+  rows.forEach(function (r) {
+    var tr = document.createElement("tr");
+    [r[0], r[1], r[2]].forEach(function (cell, i) {
+      var td = document.createElement("td");
+      if (i === 1) td.className = "date";
+      td.textContent = cell;
+      tr.appendChild(td);
+    });
+    body.appendChild(tr);
+  });
+
+  var today = new Date(); today.setHours(0, 0, 0, 0);
+  var status = document.getElementById("statusLine");
+  if (respDue < today) {
+    status.innerHTML = '<span class="overdue">The payment response was due on ' + fmt(respDue) + ' — that date has passed.</span> If no response was received, the dispute settlement period and adjudication window above still apply from the due date.';
+  } else {
+    status.innerHTML = '<span class="ok">The payment response is due ' + fmt(respDue) + '.</span> Diary it now — missing an SOP Act deadline can lose the right to adjudicate.';
+  }
+  document.getElementById("resultsCard").hidden = false;
+  document.getElementById("resultsCard").scrollIntoView({ behavior: "smooth" });
+});
+
+// Default the claim date to today.
+(function () {
+  var t = new Date();
+  var m = String(t.getMonth() + 1).padStart(2, "0");
+  var d = String(t.getDate()).padStart(2, "0");
+  document.getElementById("claimDate").value = t.getFullYear() + "-" + m + "-" + d;
+})();
+</script>
+</body>
+</html>
